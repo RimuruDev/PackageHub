@@ -1,0 +1,22 @@
+{
+  "name": "com.abyssmoth.package-hub",
+  "version": "1.0.0",
+  "displayName": "AbyssMoth Package Hub",
+  "description": "Editor tool for installing, removing, and updating curated AbyssMoth and RimuruDev packages from a shared catalog.",
+  "unity": "6000.3",
+  "unityRelease": "6f1",
+  "license": "MIT",
+  "keywords": [
+    "rimurudev",
+    "rimuru-dev",
+    "abyssmoth",
+    "package",
+    "manager",
+    "hub"
+  ],
+  "author": {
+    "name": "RimuruDev",
+    "url": "https://github.com/RimuruDev"
+  },
+  "type": "tool"
+}

@@ -1,0 +1,23 @@
+/*
+ * Copyright (c) 2026 AbyssMoth
+ * Author: RimuruDev
+ * Licensed under the MIT License. See LICENSE in the package root for license information.
+ */
+
+namespace AbyssMoth
+{
+    internal static class PackageHubConstants
+    {
+        public const string WindowTitle = "AbyssMoth Package Hub";
+        public const string MenuPath = "AbyssMoth/Package Hub";
+        public const string DefaultCatalogFileName = "PackageCatalog.json";
+        public const string OverrideCatalogPathKey = "AbyssMoth.PackageHub.OverrideCatalogPath";
+        public const string AbyssMothGroup = "AbyssMoth";
+        public const string ReadyMessage = "Ready.";
+        public const float MinWindowWidth = 920f;
+        public const float MinWindowHeight = 620f;
+        public const float ActionButtonWidth = 74f;
+        public const float RepoButtonWidth = 60f;
+        public const float StatusColumnWidth = 220f;
+    }
+}

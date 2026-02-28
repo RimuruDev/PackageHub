@@ -1,0 +1,23 @@
+{
+  "name": "AbyssMoth.PackageHub.Editor.Tests",
+  "rootNamespace": "AbyssMoth.Tests",
+  "references": [
+    "AbyssMoth.PackageHub.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
