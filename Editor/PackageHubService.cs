@@ -11,6 +11,35 @@ namespace AbyssMoth
 {
     internal static class PackageHubService
     {
+        internal static PackageHubCatalogEntry NormalizeEntry(PackageHubCatalogEntry sourceEntry)
+        {
+            if (sourceEntry == null)
+                return null;
+
+            return new PackageHubCatalogEntry
+            {
+                displayName = string.IsNullOrWhiteSpace(sourceEntry.displayName)
+                    ? sourceEntry.packageName?.Trim() ?? string.Empty
+                    : sourceEntry.displayName.Trim(),
+                packageName = string.IsNullOrWhiteSpace(sourceEntry.packageName)
+                    ? string.Empty
+                    : sourceEntry.packageName.Trim(),
+                installIdentifier = string.IsNullOrWhiteSpace(sourceEntry.installIdentifier)
+                    ? string.Empty
+                    : sourceEntry.installIdentifier.Trim(),
+                repositoryUrl = string.IsNullOrWhiteSpace(sourceEntry.repositoryUrl)
+                    ? string.Empty
+                    : sourceEntry.repositoryUrl.Trim(),
+                group = string.IsNullOrWhiteSpace(sourceEntry.group)
+                    ? PackageHubConstants.OtherGroup
+                    : sourceEntry.group.Trim(),
+                sourceKind = ParseSourceKind(sourceEntry.sourceKind).ToString(),
+                description = string.IsNullOrWhiteSpace(sourceEntry.description)
+                    ? string.Empty
+                    : sourceEntry.description.Trim()
+            };
+        }
+
         internal static PackageHubCatalogEntry[] NormalizeCatalog(PackageHubCatalogFile catalog)
         {
             if (catalog == null || catalog.packages == null || catalog.packages.Length == 0)
@@ -26,26 +55,7 @@ namespace AbyssMoth
                 if (string.IsNullOrWhiteSpace(sourceEntry.installIdentifier))
                     continue;
 
-                entries.Add(new PackageHubCatalogEntry
-                {
-                    displayName = string.IsNullOrWhiteSpace(sourceEntry.displayName)
-                        ? sourceEntry.packageName.Trim()
-                        : sourceEntry.displayName.Trim(),
-                    packageName = sourceEntry.packageName.Trim(),
-                    installIdentifier = sourceEntry.installIdentifier.Trim(),
-                    repositoryUrl = string.IsNullOrWhiteSpace(sourceEntry.repositoryUrl)
-                        ? string.Empty
-                        : sourceEntry.repositoryUrl.Trim(),
-                    group = string.IsNullOrWhiteSpace(sourceEntry.group)
-                        ? "Other"
-                        : sourceEntry.group.Trim(),
-                    sourceKind = string.IsNullOrWhiteSpace(sourceEntry.sourceKind)
-                        ? PackageHubSourceKind.Git.ToString()
-                        : sourceEntry.sourceKind.Trim(),
-                    description = string.IsNullOrWhiteSpace(sourceEntry.description)
-                        ? string.Empty
-                        : sourceEntry.description.Trim()
-                });
+                entries.Add(NormalizeEntry(sourceEntry));
             }
 
             entries.Sort(CompareEntries);
@@ -192,7 +202,7 @@ namespace AbyssMoth
             return string.Compare(left.displayName, right.displayName, StringComparison.OrdinalIgnoreCase);
         }
 
-        private static PackageHubSourceKind ParseSourceKind(string sourceKind) =>
+        internal static PackageHubSourceKind ParseSourceKind(string sourceKind) =>
             string.Equals(sourceKind, PackageHubSourceKind.Registry.ToString(), StringComparison.OrdinalIgnoreCase)
                 ? PackageHubSourceKind.Registry
                 : PackageHubSourceKind.Git;

@@ -102,6 +102,9 @@ namespace AbyssMoth
 
             if (GUILayout.Button("Clear", GUILayout.Width(70f)))
                 ClearOverrideCatalogPath();
+
+            if (GUILayout.Button("Builder", GUILayout.Width(70f)))
+                OpenCatalogBuilder();
             EditorGUILayout.EndHorizontal();
 
             using (new EditorGUI.DisabledScope(true))
@@ -301,6 +304,19 @@ namespace AbyssMoth
             RefreshCatalogAndStates();
         }
 
+        private void OpenCatalogBuilder()
+        {
+            var preferredCatalogPath = string.IsNullOrWhiteSpace(overrideCatalogPath)
+                ? activeCatalogPath
+                : overrideCatalogPath;
+
+            EditorPrefs.SetString(
+                PackageHubConstants.CatalogBuilderTargetPathKey,
+                PackageHubCatalogLoader.NormalizePath(preferredCatalogPath));
+
+            EditorApplication.ExecuteMenuItem(PackageHubConstants.CatalogBuilderMenuPath);
+        }
+
         private void EnqueueSingle(PackageHubPackageState state, PackageHubBatchAction action)
         {
             if (state == null)
@@ -424,6 +440,13 @@ namespace AbyssMoth
                 return EditorStyles.toolbarTextField;
 
             return EditorStyles.textField;
+        }
+
+        internal static void RefreshAllOpenWindows()
+        {
+            var windows = Resources.FindObjectsOfTypeAll<PackageHubWindow>();
+            for (var i = 0; i < windows.Length; i++)
+                windows[i].RefreshCatalogAndStates();
         }
     }
 }

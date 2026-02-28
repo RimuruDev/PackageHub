@@ -24,6 +24,7 @@ Available actions:
 - Select multiple packages and run one batch install, remove, or update
 - Update all installed catalog packages
 - Open the repository page for git-based entries
+- Open the catalog builder to edit entries without writing JSON manually
 
 ## Catalog Override
 
@@ -50,6 +51,19 @@ Catalog JSON format:
 ```
 
 For registry packages, use `sourceKind: "Registry"` and set `installIdentifier` to a normal UPM identifier such as `com.unity.nuget.newtonsoft-json@3.2.2`.
+
+## Catalog Builder
+
+Open `AbyssMoth/Package Hub Catalog Builder` to edit the catalog in a form-based window.
+
+The builder supports:
+
+- Add blank entries
+- Add draft entries from a GitHub URL
+- Auto fill metadata from a GitHub repository `package.json`
+- Edit existing entries in the current catalog
+- Save to the bundled catalog or a separate override file
+- Validation for duplicate entries and self references
 
 ## Notes
 

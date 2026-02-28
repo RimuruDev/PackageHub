@@ -47,6 +47,18 @@ namespace AbyssMoth
             return Array.Empty<PackageHubCatalogEntry>();
         }
 
+        internal static bool LoadCatalogFromPath(
+            string catalogPath,
+            out PackageHubCatalogEntry[] entries,
+            out string warningMessage)
+        {
+            return TryLoadCatalogFromPath(
+                NormalizePath(catalogPath),
+                out _,
+                out warningMessage,
+                out entries);
+        }
+
         internal static PackageHubCatalogEntry[] ParseCatalogJson(string json, out string warningMessage)
         {
             warningMessage = string.Empty;
