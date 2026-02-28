@@ -4,6 +4,9 @@ AbyssMoth Package Hub is an editor window for installing, removing, and updating
 
 It is useful when you have many small utility packages and do not want to remember every repository URL by hand.
 
+<img width="923" height="659" alt="изображение" src="https://github.com/user-attachments/assets/87e8956d-228c-4b82-bfda-9334662af293" />
+
+
 ## Installation
 
 Install the package through Unity Package Manager with `Add package from git URL...` and the repository URL of this package.
@@ -53,6 +56,9 @@ Catalog JSON format:
 For registry packages, use `sourceKind: "Registry"` and set `installIdentifier` to a normal UPM identifier such as `com.unity.nuget.newtonsoft-json@3.2.2`.
 
 ## Catalog Builder
+
+<img width="918" height="670" alt="изображение" src="https://github.com/user-attachments/assets/f4a21c80-d9bd-403e-89ba-ce3da5967f73" />
+
 
 Open `AbyssMoth/Package Hub Catalog Builder` to edit the catalog in a form-based window.
 
