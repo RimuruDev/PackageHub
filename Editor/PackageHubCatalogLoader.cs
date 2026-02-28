@@ -6,6 +6,7 @@
 
 using System;
 using System.IO;
+using UnityEditor;
 using UnityEditor.PackageManager;
 
 namespace AbyssMoth
@@ -70,17 +71,47 @@ namespace AbyssMoth
 
         internal static string GetDefaultCatalogPath()
         {
-            var packageInfo = PackageInfo.FindForAssembly(typeof(PackageHubCatalogLoader).Assembly);
-            if (packageInfo == null || string.IsNullOrWhiteSpace(packageInfo.resolvedPath))
-                return string.Empty;
+            var packageInfo = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(PackageHubCatalogLoader).Assembly);
+            if (packageInfo != null && !string.IsNullOrWhiteSpace(packageInfo.resolvedPath))
+                return NormalizePath(Path.Combine(packageInfo.resolvedPath, PackageHubConstants.DefaultCatalogFileName));
 
-            return NormalizePath(Path.Combine(packageInfo.resolvedPath, PackageHubConstants.DefaultCatalogFileName));
+            return FindCatalogPathFromAssets();
         }
 
         internal static string NormalizePath(string path) =>
             string.IsNullOrWhiteSpace(path)
                 ? string.Empty
                 : path.Trim().Replace('\\', '/');
+
+        private static string FindCatalogPathFromAssets()
+        {
+            var guids = AssetDatabase.FindAssets(PackageHubConstants.EditorAssemblyName);
+            for (var i = 0; i < guids.Length; i++)
+            {
+                var asmdefPath = NormalizePath(AssetDatabase.GUIDToAssetPath(guids[i]));
+                if (string.IsNullOrWhiteSpace(asmdefPath) ||
+                    !asmdefPath.EndsWith(
+                        "/" + PackageHubConstants.EditorAssemblyDefinitionFileName,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var editorFolderPath = Path.GetDirectoryName(asmdefPath);
+                if (string.IsNullOrWhiteSpace(editorFolderPath))
+                    continue;
+
+                var packageRootPath = NormalizePath(Path.GetDirectoryName(editorFolderPath));
+                if (string.IsNullOrWhiteSpace(packageRootPath))
+                    continue;
+
+                var catalogPath = NormalizePath(Path.Combine(packageRootPath, PackageHubConstants.DefaultCatalogFileName));
+                if (File.Exists(catalogPath))
+                    return catalogPath;
+            }
+
+            return string.Empty;
+        }
 
         private static bool TryLoadCatalogFromPath(
             string catalogPath,

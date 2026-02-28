@@ -23,6 +23,7 @@ namespace AbyssMoth
         private string overrideCatalogPath = string.Empty;
         private string activeCatalogPath = string.Empty;
         private string catalogWarningMessage = string.Empty;
+        private GUIStyle searchFieldStyle;
         private GUIStyle wrappedMiniLabel;
 
         [MenuItem(PackageHubConstants.MenuPath, priority = 100)]
@@ -54,6 +55,9 @@ namespace AbyssMoth
                     wordWrap = true
                 };
             }
+
+            if (searchFieldStyle == null)
+                searchFieldStyle = ResolveSearchFieldStyle();
 
             DrawHeader();
             DrawCatalogControls();
@@ -114,27 +118,31 @@ namespace AbyssMoth
         private void DrawSelectionToolbar()
         {
             EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+            try
+            {
+                var updatedSearchText = GUILayout.TextField(searchText, searchFieldStyle);
+                if (!string.Equals(updatedSearchText, searchText, StringComparison.Ordinal))
+                    searchText = updatedSearchText;
 
-            var updatedSearchText = GUILayout.TextField(searchText, GUI.skin.FindStyle("ToolbarSeachTextField"));
-            if (!string.Equals(updatedSearchText, searchText, StringComparison.Ordinal))
-                searchText = updatedSearchText;
+                if (GUILayout.Button("Refresh", EditorStyles.toolbarButton, GUILayout.Width(60f)))
+                    RefreshCatalogAndStates();
 
-            if (GUILayout.Button("Refresh", EditorStyles.toolbarButton, GUILayout.Width(60f)))
-                RefreshCatalogAndStates();
+                if (GUILayout.Button("Select Missing", EditorStyles.toolbarButton, GUILayout.Width(95f)))
+                    SetSelectionByInstallationState(installed: false);
 
-            if (GUILayout.Button("Select Missing", EditorStyles.toolbarButton, GUILayout.Width(95f)))
-                SetSelectionByInstallationState(installed: false);
+                if (GUILayout.Button("Select Installed", EditorStyles.toolbarButton, GUILayout.Width(98f)))
+                    SetSelectionByInstallationState(installed: true);
 
-            if (GUILayout.Button("Select Installed", EditorStyles.toolbarButton, GUILayout.Width(98f)))
-                SetSelectionByInstallationState(installed: true);
+                if (GUILayout.Button("Select All", EditorStyles.toolbarButton, GUILayout.Width(70f)))
+                    SetSelectionForVisiblePackages(true);
 
-            if (GUILayout.Button("Select All", EditorStyles.toolbarButton, GUILayout.Width(70f)))
-                SetSelectionForVisiblePackages(true);
-
-            if (GUILayout.Button("Clear Selection", EditorStyles.toolbarButton, GUILayout.Width(96f)))
-                SetSelectionForVisiblePackages(false);
-
-            EditorGUILayout.EndHorizontal();
+                if (GUILayout.Button("Clear Selection", EditorStyles.toolbarButton, GUILayout.Width(96f)))
+                    SetSelectionForVisiblePackages(false);
+            }
+            finally
+            {
+                EditorGUILayout.EndHorizontal();
+            }
         }
 
         private void DrawBatchActions()
@@ -405,5 +413,17 @@ namespace AbyssMoth
             !string.IsNullOrWhiteSpace(haystack) &&
             !string.IsNullOrWhiteSpace(needle) &&
             haystack.IndexOf(needle, StringComparison.OrdinalIgnoreCase) >= 0;
+
+        private static GUIStyle ResolveSearchFieldStyle()
+        {
+            var style = GUI.skin?.FindStyle("ToolbarSearchTextField");
+            if (style != null)
+                return style;
+
+            if (EditorStyles.toolbarTextField != null)
+                return EditorStyles.toolbarTextField;
+
+            return EditorStyles.textField;
+        }
     }
 }

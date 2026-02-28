@@ -11,6 +11,8 @@ namespace AbyssMoth
         public const string WindowTitle = "AbyssMoth Package Hub";
         public const string MenuPath = "AbyssMoth/Package Hub";
         public const string DefaultCatalogFileName = "PackageCatalog.json";
+        public const string EditorAssemblyName = "AbyssMoth.PackageHub.Editor";
+        public const string EditorAssemblyDefinitionFileName = "AbyssMoth.PackageHub.Editor.asmdef";
         public const string OverrideCatalogPathKey = "AbyssMoth.PackageHub.OverrideCatalogPath";
         public const string AbyssMothGroup = "AbyssMoth";
         public const string ReadyMessage = "Ready.";
