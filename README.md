@@ -76,3 +76,7 @@ The builder supports:
 Git package updates use the configured `.git` URL from the catalog.
 
 Registry package updates use the configured package identifier and version from the catalog.
+
+
+## TODO: 
+- Adapt the idea -> Godot 4.7 (for abyss moth studio)
